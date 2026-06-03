@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>城市孤岛：20-39岁独居青年生存图景</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    .cause-layout{
+  padding:18px;
+}
+
+.cause-grid.compact{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  align-items:start;
+}
+
+.cause-chart{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  min-height:100%;
+}
+
+.mini-facts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:12px;
+}
+
+.mini-fact{
+  border:1.2px solid rgba(0,0,0,.12);
+  border-radius:16px;
+  background:#f9f9f7;
+  padding:12px 12px 10px;
+  box-shadow:2px 2px 0 rgba(0,0,0,.04);
+}
+
+.mini-fact strong{
+  display:block;
+  font-size:22px;
+  line-height:1;
+  margin-bottom:6px;
+  color:#111;
+}
+
+.mini-fact span{
+  font-size:12px;
+  color:#666;
+}
+
+.cause-notes.compact{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.note-card.compact{
+  padding:14px;
+}
+
+.note-card.compact h4{
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+.note-card.compact p{
+  font-size:13px;
+  line-height:1.65;
+}
+
+.cause-bottom{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:14px;
+  margin-top:14px;
+}
+
+.compact-strip{
+  margin-top:0;
+}
+
+@media (max-width: 1024px){
+  .cause-grid.compact{
+    grid-template-columns:1fr;
+  }
+  .cause-notes.compact{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media (max-width: 720px){
+  .mini-facts{
+    grid-template-columns:1fr;
+  }
+  .cause-notes.compact{
+    grid-template-columns:1fr;
+  }
+}
+    :root{
+      --bg:#fbfbf9;
+      --paper:#ffffff;
+      --ink:#111111;
+      --ink-2:#333333;
+      --ink-3:#666666;
+      --line:#d8d8d8;
+      --soft:#f3f3f1;
+      --shadow:6px 6px 0 rgba(0,0,0,.12);
+      --shadow-lg:12px 12px 0 rgba(0,0,0,.10);
+      --radius:22px;
+      --radius-sm:14px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(0,0,0,.05), transparent 22%),
+        radial-gradient(circle at 85% 15%, rgba(0,0,0,.04), transparent 18%),
+        linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+      font-family:
+        "HarmonyOS Sans SC",
+        "PingFang SC",
+        "Microsoft YaHei",
+        "Noto Sans SC",
+        system-ui,
+        sans-serif;
+      line-height:1.8;
+      overflow-x:hidden;
+    }
+
+    h1,h2,h3,h4{
+      font-family:
+        "LXGW WenKai",
+        "STKaiti",
+        "KaiTi",
+        "Songti SC",
+        "Noto Serif SC",
+        serif;
+      letter-spacing:.02em;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{
+      width:min(1200px, calc(100% - 36px));
+      margin:0 auto;
+      position:relative;
+      z-index:1;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(255,255,255,.82);
+      backdrop-filter: blur(14px);
+      border-bottom:1px solid rgba(0,0,0,.08);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:14px 0 12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:240px;
+    }
+    .brand-mark{
+      width:38px;height:38px;border-radius:50%;
+      background:
+        radial-gradient(circle at 35% 35%, #fff 0 11%, #111 12% 15%, #fff 16% 19%, #111 20% 100%);
+      border:1.8px solid #111;
+      box-shadow:3px 3px 0 rgba(0,0,0,.08);
+    }
+    .brand-text{
+      display:flex;
+      flex-direction:column;
+      line-height:1.25;
+    }
+    .brand-text strong{
+      font-size:15px;
+      letter-spacing:.08em;
+    }
+    .brand-text span{
+      font-size:12px;
+      color:var(--ink-3);
+    }
+
+    .nav-links{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      gap:10px;
+      align-items:center;
+    }
+    .nav-links a{
+      font-size:13px;
+      color:#222;
+      padding:8px 12px;
+      border:1.5px solid rgba(0,0,0,.14);
+      border-radius:999px;
+      background:#fff;
+      transition:.2s ease;
+      box-shadow:2px 2px 0 rgba(0,0,0,.04);
+    }
+    .nav-links a:hover,
+    .nav-links a.active{
+      background:#111;
+      color:#fff;
+      border-color:#111;
+      transform:translateY(-1px);
+    }
+
+    .nav-progress{
+      height:2px;
+      background:rgba(0,0,0,.08);
+    }
+    .nav-progress > div{
+      height:100%;
+      width:0%;
+      background:#111;
+    }
+
+    .chapter-bar{
+      margin:20px 0 0;
+      padding:14px 18px;
+      border:1.4px solid rgba(0,0,0,.12);
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(247,247,247,.98));
+      box-shadow:3px 3px 0 rgba(0,0,0,.05);
+      font-size:13px;
+      color:#222;
+    }
+    .chapter-bar b{
+      display:inline-block;
+      margin-right:10px;
+      font-weight:800;
+      letter-spacing:.06em;
+    }
+
+    /* COVER */
+    .cover{
+      padding:34px 0 20px;
+    }
+    .cover-grid{
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .cover-copy{
+      background:#fff;
+      border:1.6px solid rgba(0,0,0,.12);
+      border-radius:28px;
+      box-shadow:var(--shadow-lg);
+      padding:30px;
+      position:relative;
+      overflow:hidden;
+    }
+    .cover-copy::after{
+      content:"";
+      position:absolute;
+      right:-40px;
+      top:-40px;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      border:18px solid rgba(0,0,0,.05);
+    }
+    .cover-kicker{
+      display:inline-flex;
+      padding:6px 12px;
+      border:1.4px solid rgba(0,0,0,.16);
+      border-radius:999px;
+      background:#fff;
+      box-shadow:2px 2px 0 rgba(0,0,0,.05);
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:16px;
+      letter-spacing:.08em;
+    }
+    .cover h1{
+      margin:0 0 14px;
+      font-size:clamp(40px,5vw,68px);
+      line-height:1.02;
+      letter-spacing:-.04em;
+    }
+    .cover-dek{
+      margin:0;
+      font-size:17px;
+      color:#222;
+      max-width:58ch;
+    }
+    .cover-chips{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:22px;
+    }
+    .cover-chip{
+      background:#111;
+      color:#fff;
+      border-radius:20px;
+      padding:16px;
+      box-shadow:4px 4px 0 rgba(0,0,0,.12);
+      border:1.5px solid #111;
+    }
+    .cover-chip strong{
+      display:block;
+      font-size:28px;
+      line-height:1;
+      margin-bottom:6px;
+    }
+    .cover-chip span{
+      font-size:13px;
+      color:#e7e7e7;
+    }
+    .cover-note{
+      margin-top:16px;
+      padding:14px 16px;
+      border-left:4px solid #111;
+      background:rgba(0,0,0,.03);
+      font-size:14px;
+      color:#222;
+    }
+    .cover-scroll{
+      display:inline-flex;
+      margin-top:16px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1.4px solid rgba(0,0,0,.14);
+      background:#fff;
+      box-shadow:2px 2px 0 rgba(0,0,0,.05);
+      font-size:13px;
+      font-weight:700;
+    }
+    .cover-visual{
+      display:flex;
+      align-items:stretch;
+    }
+    .cover-illus{
+      width:100%;
+      border-radius:28px;
+      border:1.6px solid rgba(0,0,0,.12);
+      background:#fff;
+      box-shadow:var(--shadow-lg);
+      overflow:hidden;
+    }
+    .cover-illus svg{
+      width:100%;
+      height:100%;
+      display:block;
+    }
+
+    /* HERO / CONTENT */
+    .hero{
+      padding:38px 0 18px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .panel{
+      background:var(--paper);
+      border:1.6px solid rgba(0,0,0,.12);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-story{
+      padding:30px;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 12px;
+      font-size:12px;
+      border:1.5px solid rgba(0,0,0,.16);
+      border-radius:999px;
+      background:#fff;
+      box-shadow:2px 2px 0 rgba(0,0,0,.05);
+      margin-bottom:16px;
+    }
+    .eyebrow::before{
+      content:"";
+      width:8px;height:8px;border-radius:50%;
+      background:#111;
+      box-shadow:0 0 0 4px rgba(0,0,0,.07);
+    }
+
+    .hero h1{
+      font-size:clamp(34px, 4vw, 58px);
+      line-height:1.08;
+      margin:0 0 14px;
+      letter-spacing:-.03em;
+    }
+    .hero-lead{
+      font-size:17px;
+      color:#202020;
+      margin:0 0 14px;
+      max-width:62ch;
+    }
+
+    .story-meta{
+      margin:18px 0;
+      padding-top:18px;
+      border-top:1px dashed rgba(0,0,0,.18);
+      font-size:15px;
+      color:var(--ink-3);
+    }
+    .story-meta strong{
+      color:var(--ink);
+      font-weight:700;
+    }
+
+    .story-quote{
+      margin-top:16px;
+      padding:16px 20px;
+      border-left:4px solid #111;
+      background:rgba(0,0,0,.03);
+      font-style:italic;
+      font-size:16px;
+      line-height:1.6;
+    }
+
+    section{
+      padding:20px 0 42px;
+    }
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:18px;
+      margin-bottom:16px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:28px;
+      letter-spacing:-.03em;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--ink-3);
+      font-size:14px;
+      max-width:74ch;
+    }
+
+    .content-card{
+      background:var(--paper);
+      border:1.4px solid rgba(0,0,0,.12);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    .metric-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    .metric{
+      background:#fff;
+      border:1.4px solid rgba(0,0,0,.12);
+      border-radius:20px;
+      padding:18px 16px;
+      box-shadow:3px 3px 0 rgba(0,0,0,.05);
+      position:relative;
+      overflow:hidden;
+    }
+    .metric::after{
+      content:"";
+      position:absolute;
+      right:-22px;
+      bottom:-22px;
+      width:92px;height:92px;border-radius:50%;
+      border:14px solid rgba(0,0,0,.05);
+    }
+    .metric .value{
+      font-size:30px;
+      font-weight:900;
+      letter-spacing:-.04em;
+      line-height:1.05;
+    }
+    .metric .label{
+      margin-top:6px;
+      font-size:13px;
+      color:var(--ink-3);
+    }
+
+    .chart-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:16px;
+    }
+    .chart-card{
+      background:#fff;
+      border:1.4px solid rgba(0,0,0,.12);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .chart-head{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+    .chart-head h3{
+      margin:0;
+      font-size:18px;
+    }
+    .chart-head span{
+      font-size:12px;
+      color:var(--ink-3);
+    }
+    .chart-wrap{
+      height:340px;
+      position:relative;
+    }
+    .chart-wrap.tall{
+      height:380px;
+    }
+    .chart-wrap.small{
+      height:280px;
+    }
+
+    .strip-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .strip{
+      background:#111;
+      color:#fff;
+      border-radius:22px;
+      padding:18px;
+      border:1.5px solid #111;
+      box-shadow:4px 4px 0 rgba(0,0,0,.12);
+      position:relative;
+      overflow:hidden;
+    }
+    .strip::before{
+      content:"";
+      position:absolute;
+      right:-20px;
+      top:-20px;
+      width:120px;height:120px;border-radius:50%;
+      border:18px solid rgba(255,255,255,.08);
+    }
+    .strip .k{
+      font-size:13px;
+      color:#d8d8d8;
+      margin-bottom:10px;
+    }
+    .strip .v{
+      font-size:28px;
+      font-weight:900;
+      line-height:1.05;
+      margin-bottom:8px;
+    }
+    .strip .d{
+      font-size:13px;
+      color:#ececec;
+    }
+
+    .future-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .future-card{
+      background:#fff;
+      border:1.4px solid rgba(0,0,0,.12);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .future-illu{
+      height:210px;
+      border-bottom:1px solid rgba(0,0,0,.10);
+      background:linear-gradient(180deg,#fcfcfc,#f1f1f1);
+    }
+    .future-illu svg{width:100%;height:100%;display:block}
+    .future-body{
+      padding:16px 16px 18px;
+    }
+    .future-body h3{
+      margin:0 0 8px;
+      font-size:18px;
+    }
+    .future-body p{
+      margin:0;
+      font-size:14px;
+      color:#222;
+    }
+    .future-tag{
+      display:inline-flex;
+      margin-top:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,.14);
+      background:#f7f7f7;
+      font-size:12px;
+      color:#222;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 330px;
+      gap:16px;
+    }
+    .qa{
+      background:#fff;
+      border:1.4px solid rgba(0,0,0,.12);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .question{
+      padding:16px 0;
+      border-bottom:1px solid rgba(0,0,0,.08);
+    }
+    .question:last-child{border-bottom:none}
+    .question h4{
+      margin:0 0 10px;
+      font-size:16px;
+    }
+    .options{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .options label{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1.3px solid rgba(0,0,0,.14);
+      background:#fff;
+      border-radius:999px;
+      padding:9px 12px;
+      font-size:13px;
+      cursor:pointer;
+      transition:.18s ease;
+      user-select:none;
+    }
+    .options label:hover{
+      background:#111;
+      color:#fff;
+      border-color:#111;
+    }
+    .options input{accent-color:#111}
+
+    .survey{
+      background:#111;
+      color:#fff;
+      border-radius:24px;
+      padding:18px;
+      border:1.5px solid #111;
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:88px;
+      height:fit-content;
+    }
+    .survey h3{
+      margin:0 0 10px;
+      font-size:18px;
+    }
+    .score-row{
+      display:flex;
+      align-items:end;
+      gap:12px;
+      margin:14px 0 10px;
+    }
+    .score{
+      font-size:58px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-.05em;
+    }
+    .score-label{
+      padding-bottom:10px;
+      color:#ddd;
+      font-size:13px;
+    }
+    .bar{
+      width:100%;
+      height:14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      overflow:hidden;
+      margin:14px 0;
+    }
+    .bar > div{
+      width:0%;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,#fff,#bfbfbf);
+      transition:width .35s ease;
+    }
+    .survey-desc{
+      font-size:14px;
+      color:#ededed;
+      margin-top:8px;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.22);
+      margin-top:12px;
+      font-size:12px;
+      color:#fff;
+    }
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+    .btn{
+      border:none;
+      border-radius:999px;
+      padding:12px 16px;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.18s ease;
+      background:#fff;
+      color:#111;
+      border:1.4px solid rgba(0,0,0,.12);
+      box-shadow:3px 3px 0 rgba(0,0,0,.05);
+    }
+    .btn:hover{
+      transform:translateY(-1px);
+      background:#111;
+      color:#fff;
+      border-color:#111;
+    }
+    .btn.inverse{
+      background:#111;
+      color:#fff;
+      border-color:#fff;
+    }
+    .btn.inverse:hover{
+      background:#fff;
+      color:#111;
+    }
+
+    .game-grid{
+      display:grid;
+      grid-template-columns:1fr 330px;
+      gap:16px;
+      align-items:start;
+    }
+    .game-panel{
+      background:#fff;
+      border:1.4px solid rgba(0,0,0,.12);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .game-stage{
+      display:grid;
+      grid-template-columns:170px 1fr;
+      gap:16px;
+      align-items:center;
+      margin-bottom:12px;
+    }
+    .game-illu{
+      width:170px;
+      height:170px;
+      border-radius:24px;
+      overflow:hidden;
+      border:1.4px solid rgba(0,0,0,.12);
+      background:linear-gradient(180deg,#fafafa,#ececec);
+      box-shadow:3px 3px 0 rgba(0,0,0,.05);
+    }
+    .game-illu svg{width:100%;height:100%}
+    .game-title{
+      margin:0 0 8px;
+      font-size:20px;
+    }
+    .game-desc{
+      margin:0;
+      color:#222;
+      font-size:14px;
+    }
+    .choice-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+    .choice{
+      text-align:left;
+      border:1.3px solid rgba(0,0,0,.14);
+      background:#fff;
+      border-radius:18px;
+      padding:14px;
+      min-height:92px;
+      cursor:pointer;
+      transition:.18s ease;
+      box-shadow:2px 2px 0 rgba(0,0,0,.04);
+    }
+    .choice strong{
+      display:block;
+      margin-bottom:6px;
+      font-size:15px;
+    }
+    .choice span{
+      font-size:13px;
+      color:var(--ink-3);
+    }
+    .choice:hover{
+      background:#111;
+      color:#fff;
+      border-color:#111;
+    }
+    .choice:hover span{color:#e5e5e5}
+
+    .game-status{
+      background:#111;
+      color:#fff;
+      border-radius:24px;
+      padding:18px;
+      border:1.5px solid #111;
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:88px;
+    }
+    .progress{
+      height:10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      overflow:hidden;
+      margin:12px 0 14px;
+    }
+    .progress > div{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg,#fff,#bcbcbc);
+      transition:width .32s ease;
+    }
+    .status-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:grid;
+      gap:10px;
+    }
+    .status-list li{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-size:14px;
+      color:#ededed;
+    }
+    .status-list b{color:#fff}
+    .game-tag{
+      display:inline-flex;
+      margin-top:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.22);
+      color:#fff;
+      font-size:12px;
+    }
+
+    .cause-layout{
+      padding:18px;
+    }
+    .cause-top{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .metric.compact{
+      padding:14px 14px;
+    }
+    .metric.compact .value{
+      font-size:26px;
+    }
+    .metric.compact .label{
+      font-size:12px;
+    }
+    .cause-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:14px;
+      align-items:start;
+    }
+    .cause-notes{
+      display:grid;
+      gap:12px;
+    }
+    .note-card{
+      background:#fff;
+      border:1.4px solid rgba(0,0,0,.12);
+      border-radius:20px;
+      padding:16px;
+      box-shadow:3px 3px 0 rgba(0,0,0,.05);
+    }
+    .note-card h4{
+      margin:0 0 8px;
+      font-size:16px;
+    }
+    .note-card p{
+      margin:0;
+      font-size:14px;
+      color:#222;
+      line-height:1.75;
+    }
+    .cause-bottom{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    .compact-strip{
+      margin-top:0;
+    }
+
+    .refs{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-top:16px;
+    }
+    .ref-box{
+      background:#fff;
+      border:1.4px solid rgba(0,0,0,.12);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .ref-box h3{
+      margin:0 0 12px;
+      font-size:18px;
+    }
+    .ref-box ol{
+      margin:0;
+      padding-left:20px;
+      color:#222;
+      font-size:14px;
+    }
+    .ref-box li{margin-bottom:10px}
+
+    /* reporting enhancements */
+    .article-note{
+      margin:16px 0 18px;
+      padding:16px 18px 16px 34px;
+      border-radius:20px;
+      background:linear-gradient(180deg,#fff,#f7f7f7);
+      border:1.4px solid rgba(0,0,0,.12);
+      box-shadow:3px 3px 0 rgba(0,0,0,.05);
+      font-size:14px;
+      line-height:1.8;
+      color:#222;
+      position:relative;
+    }
+    .article-note::before{
+      content:"";
+      position:absolute;
+      left:14px;
+      top:14px;
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#111;
+      box-shadow:0 0 0 4px rgba(0,0,0,.08);
+    }
+
+    .pull-quote{
+      margin:18px 0;
+      padding:18px 20px;
+      border-left:5px solid #111;
+      background:#fff;
+      border-radius:18px;
+      box-shadow:3px 3px 0 rgba(0,0,0,.05);
+      font-size:18px;
+      line-height:1.7;
+      font-weight:700;
+      color:#111;
+    }
+
+    footer{
+      padding:26px 0 46px;
+      color:var(--ink-3);
+    }
+    .footer-line{
+      border-top:1px solid rgba(0,0,0,.12);
+      padding-top:16px;
+      font-size:13px;
+      text-align:center;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity .8s ease, transform .8s ease;
+    }
+    .reveal.in-view{
+      opacity:1;
+      transform:none;
+    }
+
+    @media (max-width: 1024px){
+      .cover-grid,
+      .hero-grid,.chart-grid,.form-grid,.game-grid,.refs{
+        grid-template-columns:1fr;
+      }
+      .metric-grid,.strip-grid,.future-grid{
+        grid-template-columns:1fr 1fr;
+      }
+      .survey,.game-status{position:relative;top:auto}
+      .cause-top,.cause-grid,.cause-bottom{
+        grid-template-columns:1fr;
+      }
+    }
+    @media (max-width: 720px){
+      .container{width:min(100% - 24px, 1200px)}
+      .nav{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .nav-links{justify-content:flex-start}
+      .hero-story{padding:22px}
+      .metric-grid,.strip-grid,.future-grid,.choice-grid,.cover-chips{
+        grid-template-columns:1fr;
+      }
+      .game-stage{
+        grid-template-columns:1fr;
+      }
+      .game-illu{
+        width:100%;
+        height:210px;
+      }
+      .chart-wrap{height:280px}
+      .chart-wrap.tall{height:320px}
+      .section-title{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .cause-top{
+        grid-template-columns:1fr 1fr;
+      }
+      .cover-copy{
+        padding:22px;
+      }
+    }
+    @media (max-width: 520px){
+      .cause-top{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <strong>城市孤岛</strong>
+          <span>20-39岁独居青年生存图景</span>
+        </div>
+      </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#top">封面</a>
+        <a href="#story">人物实录</a>
+        <a href="#problem">现实困境</a>
+        <a href="#survey">心理自测</a>
+        <a href="#game">生存选择</a>
+        <a href="#causes">独居成因</a>
+        <a href="#future">未来图景</a>
+        <a href="#policy">政策建议</a>
+        <a href="#refs">参考文献</a>
+      </nav>
+    </div>
+    <div class="nav-progress"><div id="navProgress"></div></div>
+  </header>
+
+  <main class="container">
+    <!-- COVER -->
+    <section class="cover reveal" id="top">
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <div class="cover-kicker">专题报道｜城市孤岛</div>
+          <h1>20-39岁独居青年：<br>在城市里，一个人生活</h1>
+          <p class="cover-dek">
+            他们并不是不想与世界连接，而是在城市流动、婚恋延后、房租压力和安全焦虑的共同作用下，
+            被推向一种越来越常见的生活状态——独居。
+          </p>
+
+          <div class="cover-chips">
+            <div class="cover-chip">
+              <strong>66%</strong>
+              <span>有孤独感</span>
+            </div>
+            <div class="cover-chip">
+              <strong>39.3%</strong>
+              <span>担心生病无人照顾</span>
+            </div>
+            <div class="cover-chip">
+              <strong>19.5%</strong>
+              <span>担心人身财产安全</span>
+            </div>
+          </div>
+
+          <div class="cover-note">
+            本专题以数据、人物故事、互动问卷和情境游戏，呈现独居青年的真实处境。
+          </div>
+
+          <a href="#story" class="cover-scroll">向下阅读 ▾</a>
+        </div>
+
+        <div class="cover-visual">
+          <div class="cover-illus">
+            <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" aria-label="专题封面插画">
+              <rect width="520" height="420" fill="#f6f6f4"/>
+              <path d="M40 340h440" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+              <rect x="110" y="84" width="170" height="180" rx="18" fill="#fff" stroke="#111" stroke-width="4"/>
+              <rect x="310" y="110" width="140" height="140" rx="16" fill="#111"/>
+              <circle cx="195" cy="142" r="24" fill="#111"/>
+              <path d="M155 195c14-20 28-30 40-30s26 10 40 30" fill="#111"/>
+              <path d="M345 170h70" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              <path d="M345 200h90" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              <path d="M345 230h55" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="86" cy="88" r="14" fill="#111"/>
+              <circle cx="70" cy="286" r="10" fill="#111"/>
+              <circle cx="438" cy="286" r="10" fill="#111"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="hero reveal" id="story">
+      <div class="chapter-bar">
+        <b>第1章｜人物实录</b>
+        故事来源于公众号《人物》。这不是“励志故事”，而是城市青年在独居中真实遇到的风险、警觉和无助。
+      </div>
+      <div class="hero-grid">
+        <article class="panel hero-story">
+          <div class="eyebrow">故事来源｜《人物》公众号</div>
+          <h1>城市里，越来越多的年轻人独自生活</h1>
+          <p class="hero-lead">
+            他们不是不想建立关系，而是在快速城市化的生活节奏中，逐渐被推到了“一个人住”的状态里。
+            独居，开始从临时过渡，变成一种长期日常。
+          </p>
+
+          <div class="story-meta">
+            <strong>@绿鱼，24岁，男，乌鲁木齐</strong><br>
+            因为小时候嗅觉失灵，去年过年一个人在家时，刚换的热水器天然气管子没拧紧，气体泄漏了两天，他完全没有闻到。  
+            <br><br>
+            一天晚上，对门邻居敲门提醒：楼道里天然气味很大，进屋一看，才发现就是他家漏气了。  
+            他赶紧联系燃气公司来修，师傅说：“如果再放一天，你开一下灯就可能闪爆。”  
+            所以一个人在家，安装一个天然气泄漏报警器很有必要，现在想想都后怕……
+          </div>
+
+          <div class="story-meta">
+            <strong>@Kylie，27岁，女，深圳</strong><br>
+            为了省钱，她通常选择租便宜的房子。此前深圳一则入室杀人新闻让她很不安，于是立刻下单了一个“有人走动就自动记录”的摄像头。  
+            <br><br>
+            她租住的房子有两道门，位于一层楼最里面，平时几乎没人会到门口。某个周日下午，手机突然提示摄像头录到有东西在动。  
+            她看到一个体型偏瘦的全裸男性，贴着墙，趴下靠近她的门口，试图从安全门门缝里偷窥。她立刻开启手机录制，冲过去把门关上。  
+            因为摄像头拍到了正脸，她随后报警，对方当天就被抓获。
+          </div>
+
+          <div class="story-quote">
+            这两段经历说明：对很多城市青年来说，独居不只是“一个人住”，它还意味着天然气、门锁、深夜、疾病、偷窥和失联风险，
+            这些现实问题，正在不断进入他们的日常生活。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section id="problem" class="reveal">
+      <div class="chapter-bar">
+        <b>第2章｜现实困境</b>
+        独居青年的压力并不只来自“一个人住”，而是来自住房、健康、情绪、安全四个层面的持续叠加。
+      </div>
+
+      <div class="section-title">
+        <h2>20-39岁独居青年的“三重现实困境”</h2>
+        <p>
+          独居不是一个单纯的居住状态，而是一种不断把风险前移到个人身上的生活方式。对20-39岁城市青年而言，
+          它同时意味着“自己扛”与“没有退路”。
+        </p>
+      </div>
+
+      <div class="article-note">
+        城市把年轻人的生活拆成一个个看似独立的环节：上班、租房、通勤、社交、休息。
+        但对于独居者来说，这些环节一旦断开，承担后果的往往只有自己。
+      </div>
+
+      <div class="content-card">
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="value">66%</div>
+            <div class="label">存在孤独感，其中18.4%经常感到孤独</div>
+          </div>
+          <div class="metric">
+            <div class="value">43.3%</div>
+            <div class="label">独居3年以上者有负面情绪，时间越长压力越明显</div>
+          </div>
+          <div class="metric">
+            <div class="value">39.3%</div>
+            <div class="label">担心突发疾病无人照顾，这是最直接的独居风险之一</div>
+          </div>
+          <div class="metric">
+            <div class="value">19.5%</div>
+            <div class="label">担心人身财产安全，安全焦虑在夜间尤其突出</div>
+          </div>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>图1｜20-39岁人群在独居者中的占比（1990—2020）</h3>
+                <span>从边缘群体到主力军，年轻人正在成为独居社会的中心</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="ageShareChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>图2｜负面情绪与独居时长的关系</h3>
+                <span>独居时间越长，情绪压力越容易累积</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="moodTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="strip-grid">
+          <div class="strip">
+            <div class="k">经济层面</div>
+            <div class="v">房租收入比偏高</div>
+            <div class="d">
+              对20-39岁青年而言，城市住房成本并不只是“贵”，而是会直接压缩吃饭、社交、储蓄与应急空间。
+              独居越久，生活越容易被房租、通勤和固定支出切割成碎片。
+            </div>
+          </div>
+          <div class="strip">
+            <div class="k">安全层面</div>
+            <div class="v">夜间风险放大</div>
+            <div class="d">
+              独居者对门锁、门铃、陌生来访和门外异响更敏感。对于女性独居者来说，这种安全感的缺失往往不是抽象的担忧，
+              而是具体到摄像头、报警器和门禁系统的日常准备。
+            </div>
+          </div>
+          <div class="strip">
+            <div class="k">健康层面</div>
+            <div class="v">无人照护焦虑</div>
+            <div class="d">
+              独居状态让“生病”不再只是身体不适，而是变成一整套求助链条：谁来陪诊、谁能送药、谁能在突发状况时联系医院。
+              这也是39.3%受访者最担心的问题。
+            </div>
+          </div>
+        </div>
+
+        <div class="pull-quote">
+          独居的风险并不总是以“事件”的形式出现，它更多时候是以持续的疲惫、焦虑和自我消耗慢慢积累。
+        </div>
+
+        <div class="chart-card" style="padding:18px;">
+          <div class="chart-head">
+            <div>
+              <h3>现实困境延展：独居不是“自由的代名词”，而是“自我负责的极限测试”</h3>
+              <span>当城市把生活切割成原子化个体，压力就不再来自某一个事件，而是来自长期缺乏支持</span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+            <div class="note-card">
+              <h4>情绪困境：孤独并不是安静，而是没有被及时回应</h4>
+              <p>
+                对很多独居青年来说，孤独感不是“想不想社交”的问题，而是下班回家后没有人说话、生病时没有人接住、
+                情绪失控时没有人看见。它会慢慢从“偶尔空落”演变成“长期低能量”。
+              </p>
+            </div>
+            <div class="note-card">
+              <h4>空间困境：城市住房不只是住处，也是风险容器</h4>
+              <p>
+                一间房间里看似只住着一个人，但它承载的是外卖、洗漱、睡眠、工作、情绪和安全。对独居者来说，
+                房门之后的空间不是完全私密的，它同时意味着要为燃气、门锁、快递、陌生人和夜晚承担所有责任。
+              </p>
+            </div>
+            <div class="note-card">
+              <h4>关系困境：关系变少，不等于需求变少</h4>
+              <p>
+                独居青年并不因为“习惯一个人”就不需要支持。恰恰相反，当婚姻延后、朋友分散、家庭距离变远时，
+                他们对照护、陪伴和情绪支持的需求反而更强，只是这些需求更难被看见。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURVEY -->
+    <section id="survey" class="reveal">
+      <div class="chapter-bar">
+        <b>第3章｜心理自测</b>
+        把“文章里的数据”转成“读者自己的位置”，是长页专题最常见的互动方式之一。
+      </div>
+      <div class="section-title">
+        <h2>专业心理自测｜评估你的独居状态</h2>
+        <p>本问卷改编自国际通用量表（PHQ-9、GAD-7、PSS），仅用于自我了解，非临床诊断。</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="qa">
+          <div class="question">
+            <h4>在过去两周中，你有多少时间受到以下困扰？（PHQ-9节选）</h4>
+            <div class="options">
+              <label><input type="radio" name="phq1" value="0"> 完全没有</label>
+              <label><input type="radio" name="phq1" value="1"> 几天</label>
+              <label><input type="radio" name="phq1" value="2"> 超过一半的日子</label>
+              <label><input type="radio" name="phq1" value="3"> 几乎每天</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <h4>你是否经常感到坐立不安、心神不宁？（GAD-7节选）</h4>
+            <div class="options">
+              <label><input type="radio" name="gad1" value="0"> 完全没有</label>
+              <label><input type="radio" name="gad1" value="1"> 几天</label>
+              <label><input type="radio" name="gad1" value="2"> 超过一半的日子</label>
+              <label><input type="radio" name="gad1" value="3"> 几乎每天</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <h4>在过去一个月中，你感到能控制生活中重要事情的频率是？（PSS节选）</h4>
+            <div class="options">
+              <label><input type="radio" name="pss1" value="0"> 非常频繁</label>
+              <label><input type="radio" name="pss1" value="1"> 相当频繁</label>
+              <label><input type="radio" name="pss1" value="2"> 有时</label>
+              <label><input type="radio" name="pss1" value="3"> 很少</label>
+              <label><input type="radio" name="pss1" value="4"> 从不</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <h4>你在独居时，是否有清晰的应急联络人？</h4>
+            <div class="options">
+              <label><input type="radio" name="q4" value="1"> 有2个以上，可随时联系</label>
+              <label><input type="radio" name="q4" value="0.5"> 有1个，但联系不稳定</label>
+              <label><input type="radio" name="q4" value="0"> 没有明确联络人</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <h4>你是否使用过独居安全工具？（如智能手环、报警器、定位共享）</h4>
+            <div class="options">
+              <label><input type="radio" name="q5" value="1"> 是，日常使用</label>
+              <label><input type="radio" name="q5" value="0.5"> 有，但很少用</label>
+              <label><input type="radio" name="q5" value="0"> 从未使用</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <h4>你每周与亲友线下见面的频率是？</h4>
+            <div class="options">
+              <label><input type="radio" name="q6" value="1"> 3次及以上</label>
+              <label><input type="radio" name="q6" value="0.5"> 1-2次</label>
+              <label><input type="radio" name="q6" value="0"> 0次</label>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="calcSurvey">生成自测报告</button>
+            <button class="btn" id="resetSurvey">重新填写</button>
+          </div>
+        </div>
+
+        <aside class="survey">
+          <h3>你的独居健康指数</h3>
+          <div class="score-row">
+            <div class="score" id="surveyScore">0</div>
+            <div class="score-label">0—12 分</div>
+          </div>
+          <div class="bar"><div id="surveyBar"></div></div>
+          <div class="survey-desc" id="surveyDesc">
+            说明：分值越低代表心理与安全状态越稳定（0-3：良好；4-6：中等；7-9：需关注；10+：建议寻求专业支持）。
+          </div>
+          <div class="tag" id="surveyTag">等待计算</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="game" class="reveal">
+      <div class="chapter-bar">
+        <b>第4章｜生存选择</b>
+        把独居压力做成情境游戏，读者更容易在选择中理解“压力如何进入生活”。
+      </div>
+      <div class="section-title">
+        <h2>情境互动｜20-39岁独居青年的生存选择</h2>
+        <p>模拟真实场景下的决策，评估你在压力下的支持系统与应对能力。</p>
+      </div>
+
+      <div class="game-grid">
+        <div class="game-panel">
+          <div class="game-stage">
+            <div class="game-illu" id="gameIllustration"></div>
+            <div>
+              <h3 class="game-title" id="gameTitle">第一关：独居中的突发状况</h3>
+              <p class="game-desc" id="gameDesc">你发烧38.5℃，头晕乏力，但因工作重要不能请假。你会怎么做？</p>
+            </div>
+          </div>
+          <div class="choice-grid" id="choiceGrid"></div>
+        </div>
+
+        <aside class="game-status">
+          <h3 style="margin:0;font-size:18px;">当前状态</h3>
+          <div class="progress"><div id="gameProgress"></div></div>
+          <ul class="status-list">
+            <li><span>安全韧性</span><b id="safeScore">0</b></li>
+            <li><span>社会支持</span><b id="socialScore">0</b></li>
+            <li><span>自我照护</span><b id="careScore">0</b></li>
+          </ul>
+          <div class="game-tag" id="gameTag">尚未开始</div>
+          <p style="margin-top:14px;color:#e0e0e0;font-size:13px;">
+            三轮选择后生成“独居生存画像”，帮助你理解自己的应对模式。
+          </p>
+          <div class="btn-row">
+            <button class="btn inverse" id="restartGame">重新开始</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CAUSES -->
+  <section id="causes" class="reveal">
+  <div class="chapter-bar">
+    <b>第5章｜独居成因</b>
+    年轻人并非简单“选择独居”，更多时候是被城市节奏、婚恋变化、住房成本和职业流动一步步推向独居。
+  </div>
+
+  <div class="section-title">
+    <h2>为什么是20-39岁？——独居成因深度解构</h2>
+    <p>
+      20-39岁处在人生最容易发生迁移、分化和重组的阶段：从校园到职场、从单身到婚恋、
+      从家庭支持到经济独立。也正因为如此，这一年龄段最容易成为独居浪潮的承接者。
+    </p>
+  </div>
+
+  <div class="article-note">
+    独居不是某一种生活态度的结果，而是多重社会变化叠加后的“时代副产品”。
+    当婚恋后移、城市迁移加快、住房成本变高时，独居就不再是少数人的状态，而变成了很多年轻人的默认路径。
+  </div>
+
+  <div class="content-card cause-layout">
+    <div class="cause-grid compact">
+      <div class="chart-card cause-chart">
+        <div class="chart-head">
+          <div>
+            <h3>图3｜20-39岁独居原因分布</h3>
+            <span>被动独居占比更高，说明结构性因素仍然是主导</span>
+          </div>
+        </div>
+        <div class="chart-wrap small">
+          <canvas id="causeChart"></canvas>
+        </div>
+
+        <div class="mini-facts">
+          <div class="mini-fact">
+            <strong>31.2%</strong>
+            <span>未婚/未找到伴侣</span>
+          </div>
+          <div class="mini-fact">
+            <strong>28.5%</strong>
+            <span>工作/学习需要</span>
+          </div>
+          <div class="mini-fact">
+            <strong>22.3%</strong>
+            <span>享受独处自由</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cause-notes compact">
+        <div class="note-card compact">
+          <h4>1. 城市流动，让独居成为“默认状态”</h4>
+          <p>
+            很多年轻人进入城市后，先面对的是找工作、换城市、租房、通勤和社交重建。
+            独居常常不是主动选择，而是城市流动的自然结果。
+          </p>
+        </div>
+
+        <div class="note-card compact">
+          <h4>2. 婚恋节奏放缓，延长了单人居住周期</h4>
+          <p>
+            结婚率下降意味着“一个人住”的时间被拉长。未婚独居不再只是短暂过渡，而是越来越常见的长期状态。
+          </p>
+        </div>
+
+        <div class="note-card compact">
+          <h4>3. 工作与学习，把青年推向空间分离</h4>
+          <p>
+            跨城就业、外出求学、加班文化和异地调动，让年轻人与家庭和朋友网络持续分离。
+          </p>
+        </div>
+
+        <div class="note-card compact">
+          <h4>4. “享受独处”是选择，但不是无条件的选择</h4>
+          <p>
+            自由背后需要收入稳定、心理调节和应急系统支撑，否则独居会迅速变成个人承担的风险。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cause-bottom">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>图4｜结婚率与独居规模关系（2013—2020）</h3>
+            <span>婚姻制度弱化，与独居扩张同向变化</span>
+          </div>
+        </div>
+        <div class="chart-wrap small">
+          <canvas id="marriageChart"></canvas>
+        </div>
+      </div>
+
+      <div class="strip-grid compact-strip">
+        <div class="strip">
+          <div class="k">城镇化驱动</div>
+          <div class="v">67.9%</div>
+          <div class="d">
+            城镇化率持续上升，大量青年进入城市后缺乏原生支持网络。
+            独居不只是“搬进城市”，更是从熟人社会进入陌生人社会后的适应结果。
+          </div>
+        </div>
+        <div class="strip">
+          <div class="k">住房挤压</div>
+          <div class="v">32.7%</div>
+          <div class="d">
+            一线独居青年房租收入比偏高，压缩了社交与储蓄空间。
+            生活成本越高，越容易把青年推向“住得更小、社交更少、弹性更低”的状态。
+          </div>
+        </div>
+        <div class="strip">
+          <div class="k">独居核心群体</div>
+          <div class="v">48%</div>
+          <div class="d">
+            20-39岁群体已占全部独居者近一半，说明独居已经从边缘生活方式变成城市青年群体中的重要结构现象。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      独居不是年轻人“更爱自由”，而是城市化、婚恋延后和住房压力共同塑造的生活结果。
+    </div>
+
+    <div style="height:12px"></div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>图5｜20-39岁群体在独居人口中占比变化</h3>
+          <span>从1990年22%到2020年48%，完成“边缘 → 主力军”的转变</span>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="ageShareTrendChart"></canvas>
+      </div>
+    </div>
+
+    <div style="height:12px"></div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>成因延展：独居不是单一原因造成的，而是多重变化叠加的结果</h3>
+          <span>婚恋、住房、流动、职业与心理预期共同塑造了年轻人的居住方式</span>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+        <div class="note-card">
+          <h4>婚恋推迟，意味着独居时间被拉长</h4>
+          <p>
+            当初婚年龄后移、婚育意愿下降、离婚率上升时，年轻人就更可能在“没有形成家庭”之前先进入长期独居。
+            这不是短暂空窗，而是生命周期结构发生了变化。
+          </p>
+        </div>
+        <div class="note-card">
+          <h4>高流动社会，让关系变得更稀薄</h4>
+          <p>
+            青年工作地点、居住地点和成长地点往往分离，朋友和亲人散落在不同城市。
+            表面上是个人选择，实际上是城市结构把关系拆散之后，留下的一种高频状态。
+          </p>
+        </div>
+        <div class="note-card">
+          <h4>独居的“主动性”越来越强，但“脆弱性”也没有消失</h4>
+          <p>
+            一部分年轻人确实把独居当成现代生活方式的一部分，但这不代表风险被消除了。
+            相反，独居越被接受，就越需要制度层面的支持跟上，否则自由只会变成个人承担的风险。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- FUTURE -->
+    <section id="future" class="reveal">
+      <div class="chapter-bar">
+        <b>第6章｜未来图景</b>
+        城市化不会让独居消失，它只会改变独居的形态、工具和情绪结构。
+      </div>
+      <div class="section-title">
+        <h2>未来图景：城市化浪潮下的青年生活状态</h2>
+        <p>基于当前趋势与人口结构，20-39岁独居青年将在2030年前后呈现三种典型状态。</p>
+      </div>
+
+      <div class="pull-quote">
+        未来的独居，不会消失，只会分化成更清晰的三种状态：功能型、连接型和脆弱型。
+      </div>
+
+      <div class="future-grid">
+        <div class="future-card">
+          <div class="future-illu">
+            <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="未来独居青年插画1">
+              <rect width="420" height="240" fill="#f4f4f4"/>
+              <rect x="52" y="34" width="120" height="154" rx="18" fill="#fff" stroke="#111" stroke-width="4"/>
+              <circle cx="112" cy="92" r="22" fill="#111"/>
+              <path d="M80 134c12-18 22-24 32-24s20 6 32 24" fill="#111"/>
+              <rect x="210" y="52" width="140" height="18" rx="9" fill="#111"/>
+              <rect x="210" y="84" width="108" height="12" rx="6" fill="#8b8b8b"/>
+              <rect x="210" y="108" width="126" height="12" rx="6" fill="#b3b3b3"/>
+              <rect x="210" y="132" width="92" height="12" rx="6" fill="#d0d0d0"/>
+              <path d="M54 200h312" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="66" cy="200" r="5" fill="#111"/>
+              <circle cx="350" cy="200" r="5" fill="#111"/>
+            </svg>
+          </div>
+          <div class="future-body">
+            <h3>“功能型独居者”</h3>
+            <p>居住空间高度功能化：小户型+共享厨房+社区客厅。生活围绕工作-健康-社交三点循环，独居是手段而非目的。</p>
+            <div class="future-tag">占2030年独居青年约45%</div>
+          </div>
+        </div>
+
+        <div class="future-card">
+          <div class="future-illu">
+            <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="未来独居青年插画2">
+              <rect width="420" height="240" fill="#f4f4f4"/>
+              <rect x="36" y="50" width="148" height="140" rx="18" fill="#fff" stroke="#111" stroke-width="4"/>
+              <rect x="56" y="72" width="108" height="18" rx="9" fill="#111"/>
+              <rect x="56" y="104" width="90" height="12" rx="6" fill="#888"/>
+              <rect x="56" y="126" width="122" height="12" rx="6" fill="#bdbdbd"/>
+              <path d="M228 42h146" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+              <path d="M228 76h122" stroke="#555" stroke-width="5" stroke-linecap="round"/>
+              <path d="M228 108h136" stroke="#888" stroke-width="5" stroke-linecap="round"/>
+              <path d="M228 140h100" stroke="#bbb" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="286" cy="180" r="26" fill="#111"/>
+              <path d="M250 180h72" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="future-body">
+            <h3>“连接型独居者”</h3>
+            <p>依赖数字平台与社区网络：智能设备实时监测、邻里互助群、线上心理支持。物理独居，但社会连接更密集。</p>
+            <div class="future-tag">占2030年独居青年约38%</div>
+          </div>
+        </div>
+
+        <div class="future-card">
+          <div class="future-illu">
+            <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="未来独居青年插画3">
+              <rect width="420" height="240" fill="#f4f4f4"/>
+              <rect x="38" y="44" width="126" height="150" rx="18" fill="#fff" stroke="#111" stroke-width="4"/>
+              <circle cx="101" cy="98" r="20" fill="#111"/>
+              <path d="M74 134c9-12 17-18 27-18s18 6 27 18" fill="#111"/>
+              <rect x="214" y="54" width="150" height="72" rx="14" fill="#111"/>
+              <circle cx="250" cy="90" r="10" fill="#fff"/>
+              <circle cx="284" cy="90" r="10" fill="#fff"/>
+              <circle cx="318" cy="90" r="10" fill="#fff"/>
+              <path d="M214 164h150" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+              <path d="M230 164c14-18 30-26 44-26s30 8 44 26" stroke="#555" stroke-width="4" fill="none"/>
+              <path d="M252 156c0-18 12-30 28-30s28 12 28 30" stroke="#bbb" stroke-width="4" fill="none"/>
+            </svg>
+          </div>
+          <div class="future-body">
+            <h3>“脆弱型独居者”</h3>
+            <p>缺乏应急支持、经济脆弱、心理资源不足。在突发健康或安全事件中风险最高，需政策精准干预。</p>
+            <div class="future-tag">占2030年独居青年约17%</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>图6｜2030年20-39岁独居青年状态预测</h3>
+            <span>三种模式并存，“功能型”与“连接型”是主流方向</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="futureStateChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLICY -->
+    <section id="policy" class="reveal">
+      <div class="chapter-bar">
+        <b>第7章｜政策建议</b>
+        当独居成为常态，城市需要提供的不是“劝返家庭”，而是更可靠的支持系统。
+      </div>
+      <div class="section-title">
+        <h2>可操作的政策与社会支持建议</h2>
+        <p>基于20-39岁独居青年的核心痛点，提出五项具有现实可行性的干预路径。</p>
+      </div>
+
+      <div class="content-card">
+        <div class="strip-grid">
+          <div class="strip">
+            <div class="k">1 心理健康筛查机制</div>
+            <div class="v">社区门诊</div>
+            <div class="d">将PHQ-9、GAD-7纳入社区公共卫生体检，对独居青年开展年度筛查，早期识别高风险个体。</div>
+          </div>
+          <div class="strip">
+            <div class="k">2 青年友好型住房</div>
+            <div class="v">小户型保障房</div>
+            <div class="d">在城市核心区配套建设30-50㎡小户型保障性租赁住房，租金控制在收入25%以内。</div>
+          </div>
+          <div class="strip">
+            <div class="k">3 社区共享空间</div>
+            <div class="v">15分钟生活圈</div>
+            <div class="d">每个社区配置共享厨房、公共客厅、兴趣社群活动室，降低独居青年社交成本。</div>
+          </div>
+          <div class="strip">
+            <div class="k">4 紧急救助网络</div>
+            <div class="v">一键守望</div>
+            <div class="d">推广智能手环+社区联防+物业响应的三级应急机制，确保突发状况及时响应。</div>
+          </div>
+          <div class="strip">
+            <div class="k">5 婚育支持系统</div>
+            <div class="v">职场友好</div>
+            <div class="d">通过育儿补贴、弹性工作制、反职场歧视政策，降低青年婚姻焦虑。</div>
+          </div>
+          <div class="strip">
+            <div class="k">6 数字治理赋能</div>
+            <div class="v">独居数据库</div>
+            <div class="d">在隐私保护前提下，建立独居青年服务需求画像，实现精准公共服务供给。</div>
+          </div>
+        </div>
+
+        <div style="height:20px"></div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3>图7｜政策实施优先级评估</h3>
+              <span>基于可行性与紧迫性双维度评估</span>
+            </div>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="policyChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="refs" class="reveal">
+      <div class="chapter-bar">
+        <b>尾声｜数据来源与参考文献</b>
+        以下为本专题所引用的数据来源与学术参考。
+      </div>
+      <div class="section-title">
+        <h2>数据来源与参考文献</h2>
+        <p>本报告所有数据与分析均基于以下权威来源，确保客观性与可追溯性。</p>
+      </div>
+
+      <div class="refs">
+        <div class="ref-box">
+          <h3>数据来源</h3>
+          <ol>
+            <li>国家统计局. 全国人口普查数据（1982年、1990年、2000年、2010年、2020年）</li>
+            <li>国家统计局. 中国统计年鉴（各年度）</li>
+            <li>民政部. 2020年、2024年民政事业发展统计公报</li>
+            <li>国家统计局. 2025年国民经济和社会发展统计公报</li>
+            <li>中国青年报社会调查中心. 20-39岁青年独居者专项调查（2020年、2025年）</li>
+            <li>贝壳研究院. 《新独居时代报告：20-39岁城市青年独居研究》（2021年）</li>
+            
+          </ol>
+        </div>
+
+        <div class="ref-box">
+          <h3>学术文献</h3>
+          <ol>
+            <li>胡湛, 彭希哲. 当代中国家庭变迁与家庭政策重构[J]. 中国社会科学, 2018(01): 85-103.</li>
+            <li>沈奕斐. 个体化视角下的城市家庭变迁[J]. 学术月刊, 2019(51): 67-78.</li>
+            <li>计迎春, 郑真真. 社会性别和发展视角下的中国低生育率[J]. 中国社会科学, 2018(08): 143-161.</li>
+            <li>李婷, 郑叶昕, 闫誉腾. 中国的婚姻和生育去制度化了吗?[J]. 妇女研究论丛, 2022(03): 85-102.</li>
+            <li>刘汶蓉. 代际关系、价值观与青年婚姻态度[J]. 青年研究, 2020(04): 46-57.</li>
+            <li>杨菊华. 人口转变新趋势与家庭政策重构[J]. 学术月刊, 2020(02): 48-61.</li>
+            <li>陈卫, 张玲玲. 中国独居人口的特征与趋势分析[J]. 人口学刊, 2021(04): 18-32.</li>
+            <li>Kessler RC, et al. The WHO World Mental Health Surveys International College Student project: Prevalence and distribution of mental disorders[J]. Journal of Abnormal Psychology, 2018.</li>
+            <li>Cohen S, et al. Perceived stress in a probability sample of the United States[J]. The Social Psychology of Health, 1983.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-line">页面结束</div>
+    </footer>
+  </main>
+
+  <script>
+    const navProgress = document.getElementById('navProgress');
+    const navLinks = [...document.querySelectorAll('#navLinks a')];
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    function updateNav(){
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const p = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+      navProgress.style.width = p + '%';
+
+      let current = sections[0];
+      const y = window.scrollY + 140;
+      sections.forEach(sec => {
+        if (sec.offsetTop <= y) current = sec;
+      });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+    }
+    window.addEventListener('scroll', updateNav);
+    updateNav();
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    const gridColor = 'rgba(0,0,0,.09)';
+    const tickColor = '#444';
+    const textColor = '#111';
+
+    new Chart(document.getElementById('ageShareChart'), {
+      type: 'line',
+      data: {
+        labels: ['1990', '2000', '2010', '2020'],
+        datasets: [{
+          label: '20-39岁在独居者中占比',
+          data: [22, 30, 40, 48],
+          borderColor: '#111',
+          backgroundColor: 'rgba(0,0,0,.08)',
+          pointBackgroundColor: '#fff',
+          pointBorderColor: '#111',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          tension: 0.34,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: textColor } } },
+        scales: {
+          x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+          y: {
+            beginAtZero: true,
+            max: 60,
+            grid: { color: gridColor },
+            ticks: { color: tickColor, callback: v => v + '%' }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('moodTrendChart'), {
+      type: 'bar',
+      data: {
+        labels: ['<1年', '1-2年', '2-3年', '≥3年'],
+        datasets: [{
+          label: '有负面情绪比例',
+          data: [24.8, 28.5, 33.8, 43.3],
+          backgroundColor: ['#111','#2b2b2b','#4e4e4e','#717171'],
+          borderColor: '#111',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: textColor } } },
+        scales: {
+          x: { grid: { display:false }, ticks: { color: tickColor } },
+          y: {
+            beginAtZero: true,
+            max: 50,
+            grid: { color: gridColor },
+            ticks: { color: tickColor, callback: v => v + '%' }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('causeChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['未婚/未找到伴侣', '工作/学习需要', '享受独处', '离异/经济原因'],
+        datasets: [{
+          data: [31.2, 28.5, 22.3, 18.0],
+          backgroundColor: ['#111','#2a2a2a','#4a4a4a','#777777'],
+          borderColor: '#fff',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: { color: textColor, padding: 18 }
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.label}: ${ctx.raw}%`
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('marriageChart'), {
+      type: 'line',
+      data: {
+        labels: ['2013', '2015', '2017', '2019', '2020'],
+        datasets: [
+          {
+            label: '结婚率（‰）',
+            data: [9.9, 9.0, 7.7, 6.6, 5.8],
+            borderColor: '#111',
+            backgroundColor: 'rgba(0,0,0,.08)',
+            pointBackgroundColor: '#fff',
+            pointBorderColor: '#111',
+            pointRadius: 5,
+            tension: 0.3,
+            fill: false
+          },
+          {
+            label: '20-39岁独居率（%）',
+            data: [28.1, 30.5, 32.2, 33.8, 34.5],
+            borderColor: '#333',
+            backgroundColor: 'rgba(0,0,0,.05)',
+            pointBackgroundColor: '#fff',
+            pointBorderColor: '#333',
+            pointRadius: 5,
+            tension: 0.3,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: textColor } } },
+        scales: {
+          x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+          y: { grid: { color: gridColor }, ticks: { color: tickColor } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('ageShareTrendChart'), {
+      type: 'line',
+      data: {
+        labels: ['1990', '2000', '2010', '2020', '2030（预测）'],
+        datasets: [{
+          label: '20-39岁在独居者中占比',
+          data: [22, 30, 40, 48, 52],
+          borderColor: '#111',
+          backgroundColor: 'rgba(0,0,0,.08)',
+          pointBackgroundColor: '#fff',
+          pointBorderColor: '#111',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          tension: 0.34,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: textColor } } },
+        scales: {
+          x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+          y: {
+            beginAtZero: true,
+            max: 60,
+            grid: { color: gridColor },
+            ticks: { color: tickColor, callback: v => v + '%' }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('futureStateChart'), {
+      type: 'bar',
+      data: {
+        labels: ['功能型独居者', '连接型独居者', '脆弱型独居者'],
+        datasets: [{
+          label: '占比预测（%）',
+          data: [45, 38, 17],
+          backgroundColor: ['#111','#202020','#404040'],
+          borderColor: '#111',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: textColor } } },
+        scales: {
+          x: { grid: { display:false }, ticks: { color: tickColor } },
+          y: {
+            beginAtZero: true,
+            max: 50,
+            grid: { color: gridColor },
+            ticks: { color: tickColor, callback: v => v + '%' }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('policyChart'), {
+      type: 'radar',
+      data: {
+        labels: ['心理健康筛查', '青年友好住房', '社区共享空间', '紧急救助系统', '婚育支持政策', '数字治理赋能'],
+        datasets: [{
+          label: '可行性',
+          data: [8, 7, 9, 6, 5, 8],
+          borderColor: '#111',
+          backgroundColor: 'rgba(0,0,0,0.1)',
+          pointBackgroundColor: '#fff',
+          pointBorderColor: '#111',
+          pointRadius: 5
+        },
+        {
+          label: '紧迫性',
+          data: [9, 8, 7, 10, 6, 7],
+          borderColor: '#333',
+          backgroundColor: 'rgba(0,0,0,0.08)',
+          pointBackgroundColor: '#fff',
+          pointBorderColor: '#333',
+          pointRadius: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: textColor } },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}/10`
+            }
+          }
+        },
+        scales: {
+          r: {
+            min: 0,
+            max: 10,
+            angleLines: { color: gridColor },
+            grid: { color: gridColor },
+            ticks: { color: tickColor }
+          }
+        }
+      }
+    });
+
+    const surveyScoreEl = document.getElementById('surveyScore');
+    const surveyBarEl = document.getElementById('surveyBar');
+    const surveyDescEl = document.getElementById('surveyDesc');
+    const surveyTagEl = document.getElementById('surveyTag');
+
+    function calcSurvey(){
+      const phq = parseFloat(document.querySelector('input[name="phq1"]:checked')?.value || '0');
+      const gad = parseFloat(document.querySelector('input[name="gad1"]:checked')?.value || '0');
+      const pss = parseFloat(document.querySelector('input[name="pss1"]:checked')?.value || '0');
+      const q4 = parseFloat(document.querySelector('input[name="q4"]:checked')?.value || '0');
+      const q5 = parseFloat(document.querySelector('input[name="q5"]:checked')?.value || '0');
+      const q6 = parseFloat(document.querySelector('input[name="q6"]:checked')?.value || '0');
+
+      const score = Math.round((phq + gad + pss + q4 + q5 + q6) * 12 / 15);
+      const pct = Math.round((score / 12) * 100);
+      surveyScoreEl.textContent = score;
+      surveyBarEl.style.width = pct + '%';
+
+      let desc = '';
+      let tag = '';
+      if(score <= 3){
+        desc = '心理与安全状态良好，有稳定支持系统';
+        tag = '低风险';
+      }else if(score <= 6){
+        desc = '中等压力水平，部分支持缺失，建议加强社交连接';
+        tag = '中风险';
+      }else if(score <= 9){
+        desc = '压力较高，安全与心理资源紧张，建议关注健康与应急准备';
+        tag = '高风险';
+      }else{
+        desc = '压力显著，存在多种支持缺口，建议寻求专业心理或社区支持';
+        tag = '需干预';
+      }
+
+      surveyDescEl.textContent = desc;
+      surveyTagEl.textContent = tag;
+    }
+
+    document.getElementById('calcSurvey').addEventListener('click', calcSurvey);
+    document.getElementById('resetSurvey').addEventListener('click', () => {
+      document.querySelectorAll('.qa input[type="radio"]').forEach(el => el.checked = false);
+      surveyScoreEl.textContent = '0';
+      surveyBarEl.style.width = '0%';
+      surveyDescEl.textContent = '说明：分值越低代表心理与安全状态越稳定（0-3：良好；4-6：中等；7-9：需关注；10+：建议寻求专业支持）。';
+      surveyTagEl.textContent = '等待计算';
+    });
+
+    const stages = [
+      {
+        title: '第一关：突发高烧',
+        desc: '你发烧38.5℃，头晕乏力，但因工作重要不能请假。你会怎么做？',
+        choices: [
+          { text:'立即联系同事/朋友，说明情况并请假就医', hint:'优先健康，建立支持网络', safe:2, social:2, care:2 },
+          { text:'吃退烧药硬撑，继续工作到下班', hint:'短期应对，长期风险高', safe:-1, social:0, care:-1 },
+          { text:'打开健康APP预约24小时诊所，线上问诊后决定', hint:'善用数字工具', safe:1, social:1, care:2 },
+          { text:'自己查症状，网上买药，等待自愈', hint:'信息依赖强，判断风险高', safe:0, social:0, care:1 }
+        ]
+      },
+      {
+        title: '第二关：深夜独居安全',
+        desc: '凌晨一点，你听到门外有异响且门把手有转动迹象。你怎么做？',
+        choices: [
+          { text:'立刻用手机录像，同时拨打110并通知物业', hint:'标准化应急流程', safe:3, social:1, care:1 },
+          { text:'轻声靠近门口听动静', hint:'高风险试探', safe:-2, social:0, care:0 },
+          { text:'打开所有灯，大声喊“有人吗？我已报警”', hint:'威慑与警示', safe:2, social:0, care:1 },
+          { text:'躲进卧室锁门，等待天亮', hint:'被动防御，缺乏主动响应', safe:1, social:0, care:0 }
+        ]
+      },
+      {
+        title: '第三关：长期独居情绪管理',
+        desc: '连续两周感到情绪低落、兴趣减退、睡眠紊乱。你如何应对？',
+        choices: [
+          { text:'预约心理咨询，同时加入线上兴趣社群', hint:'专业+社会支持双路径', safe:1, social:3, care:3 },
+          { text:'自我调节：运动+阅读+调整作息', hint:'自主应对能力强', safe:1, social:1, care:2 },
+          { text:'等好转再说，可能只是累了', hint:'忽视信号，风险累积', safe:-1, social:0, care:-1 },
+          { text:'向家人倾诉，但隐瞒严重程度', hint:'情感支持但回避问题', safe:0, social:2, care:1 }
+        ]
+      }
+    ];
+
+    let stageIndex = 0;
+    let safeScore = 0;
+    let socialScore = 0;
+    let careScore = 0;
+
+    const gameIllustration = document.getElementById('gameIllustration');
+    const gameTitle = document.getElementById('gameTitle');
+    const gameDesc = document.getElementById('gameDesc');
+    const choiceGrid = document.getElementById('choiceGrid');
+    const gameProgress = document.getElementById('gameProgress');
+    const safeScoreEl = document.getElementById('safeScore');
+    const socialScoreEl = document.getElementById('socialScore');
+    const careScoreEl = document.getElementById('careScore');
+    const gameTag = document.getElementById('gameTag');
+
+    function renderStage(){
+      if(stageIndex >= stages.length){
+        showResult();
+        return;
+      }
+      const s = stages[stageIndex];
+      gameIllustration.innerHTML = `
+        <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;border-radius:18px;overflow:hidden;background:#f4f4f4">
+          <rect width="260" height="260" fill="#f4f4f4"/>
+          <rect x="48" y="48" width="164" height="164" rx="14" fill="#fff" stroke="#111" stroke-width="3"/>
+          <circle cx="130" cy="100" r="20" fill="#111"/>
+          <path d="M90 140c10-12 18-18 28-18s18 6 28 18" fill="#111"/>
+          <rect x="212" y="56" width="30" height="28" rx="8" fill="#111"/>
+          <rect x="212" y="92" width="28" height="28" rx="8" fill="#222"/>
+          <rect x="212" y="128" width="32" height="24" rx="6" fill="#555"/>
+        </svg>`;
+      gameTitle.textContent = s.title;
+      gameDesc.textContent = s.desc;
+      choiceGrid.innerHTML = '';
+
+      s.choices.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'choice';
+        btn.innerHTML = `<strong>${ch.text}</strong><span>${ch.hint}</span>`;
+        btn.addEventListener('click', () => {
+          safeScore += ch.safe;
+          socialScore += ch.social;
+          careScore += ch.care;
+          safeScoreEl.textContent = safeScore;
+          socialScoreEl.textContent = socialScore;
+          careScoreEl.textContent = careScore;
+          stageIndex += 1;
+          gameProgress.style.width = (stageIndex / stages.length) * 100 + '%';
+          renderStage();
+        });
+        choiceGrid.appendChild(btn);
+      });
+
+      gameTag.textContent = ['第一轮','第二轮','第三轮'][stageIndex] || '进行中';
+    }
+
+    function showResult(){
+      const total = safeScore + socialScore + careScore;
+      let title = '';
+      let desc = '';
+
+      if(total >= 14){
+        title = '高韧性独居者';
+        desc = '你具备完善的应急系统、稳定的社会连接与自我照护能力，独居对你而言是可控的生活方式。';
+      }else if(total >= 9){
+        title = '中等韧性独居者';
+        desc = '你有基础支持网络，但在压力场景下需加强应急准备与心理资源储备。';
+      }else if(total >= 4){
+        title = '待提升独居者';
+        desc = '你的应对系统存在明显缺口，建议重点补强安全响应与社会连接。';
+      }else{
+        title = '高脆弱性独居者';
+        desc = '你当前的独居模式风险较高，强烈建议建立紧急联络人、参与社区支持计划。';
+      }
+
+      gameTitle.textContent = '游戏结束：你的独居生存画像';
+      gameDesc.textContent = `总分：${total}｜状态：${title}`;
+      gameIllustration.innerHTML = `
+        <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;border-radius:18px;overflow:hidden;background:#f4f4f4">
+          <rect width="260" height="260" fill="#f4f4f4"/>
+          <circle cx="130" cy="130" r="60" fill="#111"/>
+          <path d="M100 100L160 160 M100 160L160 100" stroke="#fff" stroke-width="4" fill="none"/>
+          <text x="130" y="135" text-anchor="middle" fill="#fff" font-size="18" font-family="sans-serif">✓</text>
+        </svg>`;
+      choiceGrid.innerHTML = `
+        <div class="choice" style="grid-column:1/-1; cursor:default">
+          <strong>结果说明</strong>
+          <span>${desc}</span>
+        </div>
+        <button class="btn" id="playAgain" style="grid-column:1/-1;">再玩一次</button>
+      `;
+      document.getElementById('playAgain').addEventListener('click', restartGame);
+      gameTag.textContent = title;
+      gameProgress.style.width = '100%';
+    }
+
+    function restartGame(){
+      stageIndex = 0;
+      safeScore = 0;
+      socialScore = 0;
+      careScore = 0;
+      safeScoreEl.textContent = '0';
+      socialScoreEl.textContent = '0';
+      careScoreEl.textContent = '0';
+      gameProgress.style.width = '0%';
+      gameTag.textContent = '尚未开始';
+      renderStage();
+    }
+    document.getElementById('restartGame').addEventListener('click', restartGame);
+
+    renderStage();
+    calcSurvey();
+  </script>
+</body>
+</html>
